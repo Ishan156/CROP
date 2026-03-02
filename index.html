@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soil Crop Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Soil-Based Crop Predictor</h1>
+      <p>Enter your soil and weather values (NPK, moisture, pH, temperature, rainfall) to estimate suitable crops.</p>
+    </header>
+
+    <section class="card">
+      <form id="predict-form">
+        <div class="grid">
+          <label>
+            Nitrogen (N)
+            <input type="number" name="nitrogen" min="0" max="200" required value="90" />
+          </label>
+          <label>
+            Phosphorus (P)
+            <input type="number" name="phosphorus" min="0" max="200" required value="40" />
+          </label>
+          <label>
+            Potassium (K)
+            <input type="number" name="potassium" min="0" max="200" required value="40" />
+          </label>
+          <label>
+            Moisture (%)
+            <input type="number" name="moisture" min="0" max="100" required value="60" />
+          </label>
+          <label>
+            Soil pH
+            <input type="number" step="0.1" name="ph" min="3" max="10" required value="6.5" />
+          </label>
+          <label>
+            Temperature (°C)
+            <input type="number" step="0.1" name="temperature" min="0" max="60" required value="28" />
+          </label>
+          <label>
+            Rainfall (mm/month)
+            <input type="number" step="1" name="rainfall" min="0" max="1500" required value="180" />
+          </label>
+        </div>
+        <button type="submit">Predict Crops</button>
+      </form>
+    </section>
+
+    <section id="results" class="card hidden" aria-live="polite">
+      <h2>Recommended Crops</h2>
+      <p id="explanation"></p>
+      <ul id="crop-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
